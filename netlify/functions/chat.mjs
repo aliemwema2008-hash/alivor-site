@@ -76,7 +76,13 @@ Reste clair, positif et concis.
     );
 
     if (!response.ok) {
-      throw new Error("Le service est momentanément indisponible.");
+  const errorDetails = await response.text();
+  console.error(
+    "Erreur OpenAI :",
+    response.status,
+    errorDetails
+  );
+  throw new Error(`Erreur OpenAI ${response.status}`);
     }
 
     const data = await response.json();
